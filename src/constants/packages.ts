@@ -1,0 +1,47 @@
+import { PackageType } from "../types/package";
+export const packages = [
+  {
+    id: 1,
+    title: "Himachal Backpack Escape",
+    destination: "Himachal Pradesh",
+    duration: "5 Days",
+    month: "June",
+    price: 8999,
+    groupType: "Strangers",
+    image: "/images/himachal.jpg",
+    rating: 4.8,
+    seatsLeft: 5,
+    status: "Upcoming",
+    agent: "Mountain Souls",
+  },
+
+  {
+    id: 2,
+    title: "Goa Beach Adventure",
+    destination: "Goa",
+    duration: "4 Days",
+    month: "July",
+    price: 6999,
+    groupType: "Friends",
+    image: "/images/goa.jpg",
+    rating: 4.6,
+    seatsLeft: 3,
+    status: "Ongoing",
+    agent: "SeaSide Trips",
+  },
+
+  {
+    id: 3,
+    title: "Meghalaya Nature Retreat",
+    destination: "Meghalaya",
+    duration: "6 Days",
+    month: "August",
+    price: 10999,
+    groupType: "Strangers",
+    image: "/images/meghalaya.jpg",
+    rating: 4.9,
+    seatsLeft: 2,
+    status: "Upcoming",
+    agent: "CloudWalker Tours",
+  },
+];

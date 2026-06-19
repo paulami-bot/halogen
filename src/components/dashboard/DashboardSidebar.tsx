@@ -4,58 +4,82 @@ import Link from "next/link";
 
 export default function DashboardSidebar() {
   return (
-    <aside className="w-64 min-h-screen border-r bg-white p-6">
+    <aside
+      className="min-h-screen w-72 text-white"
+      style={{
+        background:
+          "linear-gradient(180deg, #020617 0%, #0F172A 30%, #1E3A5F 70%, #334155 100%)",
+      }}
+    >
+      <div className="p-6">
 
-      <h2 className="mb-8 text-2xl font-bold">
-        Host Dashboard
-      </h2>
+        <div className="mb-10">
+          <h2 className="text-2xl font-extrabold">
+            ROAM_mate
+          </h2>
 
-      <nav className="flex flex-col gap-4">
+          <p className="mt-2 text-sm text-slate-300">
+            Host Dashboard
+          </p>
+        </div>
 
-        <Link
-          href="/host-dashboard"
-          className="hover:text-blue-600"
-        >
-          Dashboard
-        </Link>
+        <div className="mb-8 rounded-2xl border border-white/10 bg-white/10 p-4 backdrop-blur-sm">
+          <p className="text-sm text-slate-300">
+            Status
+          </p>
 
-        <Link
-          href="/host-dashboard/create-trip"
-          className="hover:text-blue-600"
-        >
-          Create Trip
-        </Link>
+          <p className="mt-2 font-semibold text-green-400">
+            ✓ Verified Host
+          </p>
+        </div>
 
-        <Link
-          href="/host-dashboard/my-trips"
-          className="hover:text-blue-600"
-        >
-          My Trips
-        </Link>
+        <nav className="flex flex-col gap-3">
 
-        <Link
-          href="#"
-          className="hover:text-blue-600"
-        >
-          Bookings
-        </Link>
+          <Link
+            href="/host-dashboard"
+            className="rounded-xl px-4 py-3 text-slate-200 transition hover:bg-white/10 hover:text-white"
+          >
+            🏠 Dashboard
+          </Link>
 
-        <Link
-          href="#"
-          className="hover:text-blue-600"
-        >
-          Reviews
-        </Link>
+          <Link
+            href="/host-dashboard/create-trip"
+            className="rounded-xl px-4 py-3 text-slate-200 transition hover:bg-white/10 hover:text-white"
+          >
+            ✈️ Create Trip
+          </Link>
 
-        <Link
-          href="/host-dashboard/profile"
-          className="hover:text-blue-600"
-        >
-          Profile
-        </Link>
+          <Link
+            href="/host-dashboard/my-trips"
+            className="rounded-xl px-4 py-3 text-slate-200 transition hover:bg-white/10 hover:text-white"
+          >
+            📦 My Trips
+          </Link>
 
-      </nav>
+          <Link
+  href="/host-dashboard/bookings"
+  className="rounded-xl px-4 py-3 text-slate-200 transition hover:bg-white/10 hover:text-white"
+>
+  📋 Bookings
+</Link>
 
+          <Link
+            href="#"
+            className="rounded-xl px-4 py-3 text-slate-200 transition hover:bg-white/10 hover:text-white"
+          >
+            ⭐ Reviews
+          </Link>
+
+          <Link
+            href="/host-dashboard/profile"
+            className="rounded-xl px-4 py-3 text-slate-200 transition hover:bg-white/10 hover:text-white"
+          >
+            👤 Profile
+          </Link>
+
+        </nav>
+
+      </div>
     </aside>
   );
 }

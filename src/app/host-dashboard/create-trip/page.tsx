@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import DashboardSidebar from "../../../components/dashboard/DashboardSidebar";
 
 export default function CreateTripPage() {
@@ -12,9 +13,24 @@ export default function CreateTripPage() {
   const [seats, setSeats] = useState("");
   const [groupType, setGroupType] = useState("FRIENDS");
   const [description, setDescription] = useState("");
+  const [hotelName, setHotelName] = useState("");
+  const [area, setArea] = useState("");
+  const [meetingPoint, setMeetingPoint] = useState("");
+  const [inclusions, setInclusions] = useState("");
+  const [exclusions, setExclusions] = useState("");
+  const [itinerary, setItinerary] = useState("");
 
   const handlePublish = async () => {
     try {
+      const storedUser = localStorage.getItem("user");
+
+      if (!storedUser) {
+        alert("Please login first");
+        return;
+      }
+
+      const user = JSON.parse(storedUser);
+
       const res = await fetch("/api/trips", {
         method: "POST",
         headers: {
@@ -29,12 +45,22 @@ export default function CreateTripPage() {
           seats,
           groupType,
           description,
+          hotelName,
+          area,
+          meetingPoint,
+          inclusions,
+          exclusions,
+          itinerary,
+          hostId: user.id,
         }),
       });
 
       const data = await res.json();
 
-      console.log(data);
+      if (!res.ok) {
+        alert(data.error || "Failed to publish trip");
+        return;
+      }
 
       alert("Trip Published Successfully!");
 
@@ -45,103 +71,336 @@ export default function CreateTripPage() {
       setPrice("");
       setSeats("");
       setDescription("");
+      setHotelName("");
+      setArea("");
+      setMeetingPoint("");
+      setInclusions("");
+      setExclusions("");
+      setItinerary("");
     } catch (error) {
       console.error(error);
       alert("Failed to publish trip");
     }
   };
 
+  const sectionCard =
+    "rounded-2xl border border-slate-200 bg-white p-6 shadow-sm";
+
+  const inputStyle =
+    "w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
+
   return (
-    <main className="flex bg-gray-100">
+    <main className="flex min-h-screen bg-slate-100">
       <DashboardSidebar />
 
-      <section className="flex-1 p-8">
-        <h1 className="mb-8 text-4xl font-bold">
-          Create New Trip
-        </h1>
+      <section className="flex-1">
+        {/* HERO */}
+        <div className="bg-gradient-to-r from-slate-950 via-slate-900 to-slate-700 px-6 py-12 text-white md:px-10">
+  <div className="max-w-5xl">
 
-        <div className="rounded-xl bg-white p-8 shadow">
-          <div className="grid gap-4">
+    <Link
+      href="/host-dashboard"
+      className="mb-6 inline-block text-blue-300 hover:text-blue-200"
+    >
+      ← Back to Dashboard
+    </Link>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-blue-300">
+              ROAM_mate Host Portal
+            </p>
 
-            <input
-              type="text"
-              placeholder="Trip Title"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              className="rounded-lg border p-3"
-            />
+            <h1 className="mb-4 text-4xl font-bold md:text-5xl">
+              Create Your Next Adventure
+            </h1>
 
-            <input
-              type="text"
-              placeholder="Destination"
-              value={destination}
-              onChange={(e) => setDestination(e.target.value)}
-              className="rounded-lg border p-3"
-            />
+            <p className="max-w-2xl text-slate-300">
+              Design memorable travel experiences, build trusted communities,
+              and help travelers explore the world safely with verified hosts.
+            </p>
+          </div>
+        </div>
 
-            <input
-              type="text"
-              placeholder="Duration"
-              value={duration}
-              onChange={(e) => setDuration(e.target.value)}
-              className="rounded-lg border p-3"
-            />
+        {/* CONTENT */}
+        <div className="p-6 md:p-10">
+          <div className="mx-auto max-w-6xl space-y-8">
+            {/* TRIP BASICS */}
+            <div className={sectionCard}>
+              <h2 className="mb-1 text-2xl font-bold text-slate-900">
+                Trip Basics
+              </h2>
 
-            <input
-              type="text"
-              placeholder="Month"
-              value={month}
-              onChange={(e) => setMonth(e.target.value)}
-              className="rounded-lg border p-3"
-            />
+              <p className="mb-6 text-slate-500">
+                Core information travelers will see first.
+              </p>
 
-            <input
-              type="number"
-              placeholder="Price"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              className="rounded-lg border p-3"
-            />
+              <div className="grid gap-5 md:grid-cols-2">
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Trip Title
+                  </label>
+                  <input
+                    type="text"
+                    value={title}
+                    onChange={(e) => setTitle(e.target.value)}
+                    className={inputStyle}
+                    placeholder="Darjeeling Monsoon Escape"
+                  />
+                </div>
 
-            <input
-              type="number"
-              placeholder="Seats"
-              value={seats}
-              onChange={(e) => setSeats(e.target.value)}
-              className="rounded-lg border p-3"
-            />
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Destination
+                  </label>
+                  <input
+                    type="text"
+                    value={destination}
+                    onChange={(e) => setDestination(e.target.value)}
+                    className={inputStyle}
+                    placeholder="Darjeeling"
+                  />
+                </div>
 
-            <select
-              value={groupType}
-              onChange={(e) => setGroupType(e.target.value)}
-              className="rounded-lg border p-3"
-            >
-              <option value="SOLO">Solo</option>
-              <option value="COUPLE">Couple</option>
-              <option value="FRIENDS">Friends</option>
-              <option value="MIXED">Mixed</option>
-            </select>
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Duration
+                  </label>
+                  <input
+                    type="text"
+                    value={duration}
+                    onChange={(e) => setDuration(e.target.value)}
+                    className={inputStyle}
+                    placeholder="4 Days 3 Nights"
+                  />
+                </div>
 
-            <textarea
-              placeholder="Trip Description"
-              rows={5}
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              className="rounded-lg border p-3"
-            />
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Travel Month
+                  </label>
+                  <input
+                    type="text"
+                    value={month}
+                    onChange={(e) => setMonth(e.target.value)}
+                    className={inputStyle}
+                    placeholder="July 2026"
+                  />
+                </div>
+              </div>
+            </div>
 
-            <input
-              type="file"
-              className="rounded-lg border p-3"
-            />
+            {/* PRICING */}
+            <div className={sectionCard}>
+              <h2 className="mb-1 text-2xl font-bold text-slate-900">
+                Pricing & Capacity
+              </h2>
 
-            <button
-              onClick={handlePublish}
-              className="rounded-lg bg-black py-3 text-white transition hover:bg-gray-800"
-            >
-              Publish Trip
-            </button>
+              <p className="mb-6 text-slate-500">
+                Define group size and trip pricing.
+              </p>
 
+              <div className="grid gap-5 md:grid-cols-3">
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Price (₹)
+                  </label>
+                  <input
+                    type="number"
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    className={inputStyle}
+                    placeholder="8999"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Total Seats
+                  </label>
+                  <input
+                    type="number"
+                    value={seats}
+                    onChange={(e) => setSeats(e.target.value)}
+                    className={inputStyle}
+                    placeholder="15"
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Group Type
+                  </label>
+                  <select
+                    value={groupType}
+                    onChange={(e) => setGroupType(e.target.value)}
+                    className={inputStyle}
+                  >
+                    <option value="SOLO">Solo</option>
+                    <option value="COUPLE">Couple</option>
+                    <option value="FRIENDS">Friends</option>
+                    <option value="MIXED">Mixed</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            {/* DESCRIPTION */}
+            <div className={sectionCard}>
+              <h2 className="mb-1 text-2xl font-bold text-slate-900">
+                Trip Description
+              </h2>
+
+              <p className="mb-6 text-slate-500">
+                Tell travelers why this experience is special.
+              </p>
+
+              <textarea
+                rows={6}
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                className={inputStyle}
+                placeholder="Describe the experience, highlights, and atmosphere..."
+              />
+            </div>
+
+            {/* ACCOMMODATION */}
+            <div className={sectionCard}>
+              <h2 className="mb-1 text-2xl font-bold text-slate-900">
+                Accommodation & Meeting
+              </h2>
+
+              <p className="mb-6 text-slate-500">
+                Stay details and gathering point.
+              </p>
+
+              <div className="grid gap-5 md:grid-cols-3">
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Hotel Name
+                  </label>
+                  <input
+                    type="text"
+                    value={hotelName}
+                    onChange={(e) => setHotelName(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Area / Region
+                  </label>
+                  <input
+                    type="text"
+                    value={area}
+                    onChange={(e) => setArea(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    Meeting Point
+                  </label>
+                  <input
+                    type="text"
+                    value={meetingPoint}
+                    onChange={(e) => setMeetingPoint(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* INCLUSIONS */}
+            <div className={sectionCard}>
+              <h2 className="mb-6 text-2xl font-bold text-slate-900">
+                Inclusions & Exclusions
+              </h2>
+
+              <div className="grid gap-6 md:grid-cols-2">
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    What's Included
+                  </label>
+
+                  <textarea
+                    rows={6}
+                    value={inclusions}
+                    onChange={(e) => setInclusions(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+
+                <div>
+                  <label className="mb-2 block font-medium text-slate-700">
+                    What's Excluded
+                  </label>
+
+                  <textarea
+                    rows={6}
+                    value={exclusions}
+                    onChange={(e) => setExclusions(e.target.value)}
+                    className={inputStyle}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* ITINERARY */}
+            <div className={sectionCard}>
+              <h2 className="mb-1 text-2xl font-bold text-slate-900">
+                Day-wise Itinerary
+              </h2>
+
+              <p className="mb-6 text-slate-500">
+                Outline the journey for travelers.
+              </p>
+
+              <textarea
+                rows={10}
+                value={itinerary}
+                onChange={(e) => setItinerary(e.target.value)}
+                className={inputStyle}
+                placeholder="Day 1: Arrival..."
+              />
+            </div>
+
+            {/* IMAGE PLACEHOLDER */}
+            <div className={sectionCard}>
+              <h2 className="mb-4 text-2xl font-bold text-slate-900">
+                Trip Cover Image
+              </h2>
+
+              <input
+                type="file"
+                className="w-full rounded-xl border border-dashed border-slate-300 p-4"
+              />
+
+              <p className="mt-2 text-sm text-slate-500">
+                Cloudinary integration will be added later.
+              </p>
+            </div>
+
+            {/* SUBMIT */}
+            <div className="rounded-2xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-700 p-6">
+              <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <h3 className="text-2xl font-bold text-white">
+                    Ready to publish?
+                  </h3>
+
+                  <p className="text-slate-300">
+                    Your trip will become visible in Packages and My Trips.
+                  </p>
+                </div>
+
+                <button
+                  onClick={handlePublish}
+                  className="rounded-xl bg-blue-600 px-8 py-4 font-semibold text-white transition hover:bg-blue-700"
+                >
+                  Publish Trip
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </section>

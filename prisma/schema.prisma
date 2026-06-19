@@ -9,6 +9,69 @@ datasource db {
   directUrl = env("DIRECT_URL")
 }
 
+model User {
+  id             String       @id @default(cuid())
+  name           String
+  email          String       @unique
+  password       String
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  isHost         Boolean      @default(false)
+  isVerifiedHost Boolean      @default(false)
+  bookings       Booking[]
+  hostProfile    HostProfile?
+  packages       Package[]
+}
+
+model HostProfile {
+  id             String   @id @default(cuid())
+  governmentId   String
+  bio            String
+  experience     String
+  phoneNumber    String
+  tripsCompleted Int      @default(0)
+  userId         String   @unique
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Package {
+  id             String        @id @default(cuid())
+  title          String
+  destination    String
+  duration       String
+  price          Float
+  maxGroupSize   Int
+  availableSeats Int           @default(0)
+  groupType      GroupType
+  status         PackageStatus @default(UPCOMING)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  description    String
+  month          String
+  hostId         String?
+  area           String?
+  exclusions     String?
+  hotelName      String?
+  inclusions     String?
+  itinerary      String?
+  meetingPoint   String?
+  bookings       Booking[]
+  host           User?         @relation(fields: [hostId], references: [id])
+}
+
+model Booking {
+  id         String        @id @default(cuid())
+  travelerId String
+  tripId     String
+  status     BookingStatus @default(PENDING)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+  traveler   User          @relation(fields: [travelerId], references: [id], onDelete: Cascade)
+  trip       Package       @relation(fields: [tripId], references: [id], onDelete: Cascade)
+}
+
 enum PackageStatus {
   UPCOMING
   ONGOING
@@ -22,25 +85,8 @@ enum GroupType {
   MIXED
 }
 
-model Package {
-  id String @id @default(cuid())
-
-  title       String
-  destination String
-
-  duration String
-  month    String
-
-  price Float
-
-  maxGroupSize Int
-
-  groupType GroupType
-
-  description String
-
-  status PackageStatus @default(UPCOMING)
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+enum BookingStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }

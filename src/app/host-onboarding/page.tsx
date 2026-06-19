@@ -1,9 +1,33 @@
 "use client";
 
 import Navbar from "../../components/home/Navbar";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 
 export default function HostOnboardingPage() {
+  const [nextLink, setNextLink] = useState("/login");
+  const [buttonText, setButtonText] = useState("Login To Continue");
+
+  useEffect(() => {
+    const storedUser = localStorage.getItem("user");
+
+    if (!storedUser) {
+      setNextLink("/login");
+      setButtonText("Login To Continue");
+      return;
+    }
+
+    const user = JSON.parse(storedUser);
+
+    if (user.isVerifiedHost) {
+      setNextLink("/host-dashboard");
+      setButtonText("Go To Dashboard");
+    } else {
+      setNextLink("/verify-profile");
+      setButtonText("Verify Profile");
+    }
+  }, []);
+
   return (
     <main className="min-h-screen bg-gray-50">
       <Navbar />
@@ -20,65 +44,17 @@ export default function HostOnboardingPage() {
 
           <p className="mx-auto mt-6 max-w-3xl text-lg text-gray-600">
             Build travel communities, host curated group trips, and earn by
-            sharing authentic travel experiences. Every host goes through a
-            verification process to maintain trust and safety across the
-            platform.
+            sharing authentic travel experiences.
           </p>
         </div>
 
-        {/* Steps */}
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
-          <div className="rounded-2xl bg-white p-8 shadow-sm">
-            <div className="mb-4 text-4xl">1️⃣</div>
-
-            <h3 className="mb-3 text-xl font-semibold">
-              Create Your Account
-            </h3>
-
-            <p className="text-gray-600">
-              Register as a future host and create your ROAM_mate profile.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-8 shadow-sm">
-            <div className="mb-4 text-4xl">2️⃣</div>
-
-            <h3 className="mb-3 text-xl font-semibold">
-              Verify Your Profile
-            </h3>
-
-            <p className="text-gray-600">
-              Complete identity and profile verification to gain host access.
-            </p>
-          </div>
-
-          <div className="rounded-2xl bg-white p-8 shadow-sm">
-            <div className="mb-4 text-4xl">3️⃣</div>
-
-            <h3 className="mb-3 text-xl font-semibold">
-              Start Hosting Trips
-            </h3>
-
-            <p className="text-gray-600">
-              Access your dashboard, create trips, and receive bookings.
-            </p>
-          </div>
-        </div>
-
-        
-
-        {/* CTA */}
         <div className="mt-16 text-center">
           <Link
-            href="/signup"
-            className="inline-block rounded-xl bg-black px-8 py-4 text-lg font-medium text-white transition hover:opacity-90"
+            href={nextLink}
+            className="inline-block rounded-xl bg-black px-8 py-4 text-lg font-medium text-white"
           >
-            Start Your Host Journey
+            {buttonText}
           </Link>
-
-          <p className="mt-4 text-sm text-gray-500">
-            Account Creation → Verification → Dashboard Access
-          </p>
         </div>
       </section>
     </main>
